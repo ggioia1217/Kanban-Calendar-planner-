@@ -608,7 +608,6 @@ a{color:var(--accent)}
 .ga{font-style:italic}
 .gn{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);text-decoration-thickness:.13em;text-underline-offset:.2em;text-decoration-skip-ink:auto}
 .gf{font-weight:400;opacity:.72}
-html[data-weight="1"] .gw{font-weight:600}
 .gpreview{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);font-size:15px;line-height:1.5}
 /* Focus reader (one phrase at a time) */
 .freader{display:grid;place-items:center;min-height:150px;padding:18px 8px;text-align:center;font-size:clamp(24px,6vw,34px);line-height:1.25;font-weight:500;border-radius:16px;background:var(--surface-2);cursor:pointer;user-select:none}
@@ -751,7 +750,7 @@ html[data-weight="1"] .gw{font-weight:600}
 .stk{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:12px;font-weight:600}
 .stk .disc{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15),inset 0 2px 0 rgba(255,255,255,.35)}
 .stk .disc svg{width:26px;height:26px}
-.stk.locked .disc{background:var(--surface-2)!important;color:var(--muted);box-shadow:none;border:2px dashed var(--line)}
+.stk.locked .disc{background:var(--surface-2);color:var(--muted);box-shadow:none;border:2px dashed var(--line)}
 .stk small{font-weight:500;color:var(--muted);line-height:1.25}
 .pairhint{font-size:13px;color:var(--violet);font-weight:600}
 
@@ -862,7 +861,6 @@ html[data-weight="1"] .gw{font-weight:600}
 .person.me{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
 .person.flash{animation:flash 1.2s ease}
 @keyframes flash{30%{box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 45%,transparent)}}
-.person .react{position:absolute;right:8px;top:8px;font-size:12px;font-weight:800;color:var(--ok)}
 /* ---------- Distraction shield ---------- */
 .shieldchip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--surface));cursor:pointer}
 .shieldchip.off{color:var(--muted);border-color:var(--line);background:var(--surface)}
@@ -874,8 +872,6 @@ html[data-weight="1"] .gw{font-weight:600}
 .shieldbox .big svg{width:42px;height:42px}
 .shieldbox h2{margin:0;font-size:26px;line-height:1.15}
 .shieldbox p{margin:0;font-size:16px;opacity:.85;line-height:1.45}
-.shieldbox .breath{width:110px;height:110px;border-radius:50%;border:3px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:30px;font-weight:700;animation:breathe 4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.12);border-color:rgba(255,255,255,.8)}}
 .shieldbox .sbtn{width:100%;border:0;border-radius:999px;padding:13px;font:inherit;font-weight:800;cursor:pointer;min-height:48px}
 .shieldbox .sbtn.main{background:#fff;color:#151830}
 .shieldbox .sbtn.alt{background:rgba(255,255,255,.16);color:#fff}
@@ -924,11 +920,6 @@ html[data-weight="1"] .gw{font-weight:600}
 
 .shieldbox .applabel{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;display:flex;gap:6px;align-items:center}
 .shieldbox .applabel svg{width:14px;height:14px}
-.shieldbox .pitchsub{font-size:15.5px;opacity:.9}
-.shieldbox .nextstep{width:100%;border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.1);text-align:left;font-size:14.5px}
-.shieldbox .nextstep b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
-.shieldbox .tprog{width:100%;height:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
-.shieldbox .tprog i{display:block;height:100%;background:#8FA2FF;border-radius:999px}
 
 /* ---------- Focus sounds ---------- */
 .soundchip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;border:1px solid color-mix(in srgb,var(--violet) 40%,var(--line));color:var(--violet);background:color-mix(in srgb,var(--violet) 7%,var(--surface));cursor:pointer;margin-right:6px}
@@ -948,10 +939,6 @@ html[data-weight="1"] .gw{font-weight:600}
 .movering{--p:0;position:relative;width:180px;height:180px;border-radius:50%;background:conic-gradient(#7FE0B3 calc(var(--p)*360deg),rgba(255,255,255,.14) 0)}
 .movering::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#0F3B2E}
 .movering b{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:48px;font-variant-numeric:tabular-nums}
-.movering .fig{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:.18}
-.movering .fig svg{width:96px;height:96px;animation:bob 1.2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion: reduce){.movering .fig svg{animation:none}}
 .movedots{display:flex;gap:6px}
 .movedots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
 .movedots i.on{background:#7FE0B3}
@@ -973,7 +960,6 @@ html[data-weight="1"] .gw{font-weight:600}
 .pacelist button small{display:block;color:var(--muted);font-size:12px}
 .pacechain{display:flex;gap:6px;margin:6px 0 2px}
 .pacechain div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted)}
-.pacechain .pacebadge.miss{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line)}
 .paceedit{display:grid;grid-template-columns:auto minmax(0,1fr) 72px;gap:6px 8px;align-items:center}
 .paceedit input{min-width:0}
 
@@ -1308,9 +1294,13 @@ function seed(){
 const STORE = 'cueue-proto-v10';
 let S;
 try { S = JSON.parse(localStorage.getItem(STORE)) || seed(); } catch(e) { S = seed(); }
-if (!S.tasks || !S.goals || !S.templates || !S.org || !S.kudos || !S.later || !S.rewards) S = seed();
-S.shieldStats = S.shieldStats || {bounced:0, opened:0}; S.settings.fsound = S.settings.fsound || {kind:'brown', vol:.5, auto:false}; S.appBank = S.appBank || {min:0, log:[]}; S.checkin = S.checkin || {};
-function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e) {} }
+if (!S.tasks || !S.goals || !S.templates || !S.org || !S.kudos) S = seed();
+migrate(S);
+// Older saves miss newer features: fill any missing top-level field or setting from a fresh seed, keeping everything saved.
+function migrate(st){ const d = seed(); for (const k in d) if (st[k] === undefined) st[k] = d[k]; for (const k in d.settings) if (st.settings[k] === undefined) st.settings[k] = d.settings[k]; }
+function saveNow(){ clearTimeout(save.t); save.t = null; try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(Object.entries(S).filter(([k]) => k[0] !== '_')))); } catch(e) {} }
+function save(){ if (!save.t) save.t = setTimeout(saveNow, 250); } // many actions save in a burst; write once
+addEventListener('pagehide', saveNow); document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
 const newSid = () => 's' + Math.random().toString(36).slice(2, 8);
 function ensureStageIds(tp){ // every stage has an id and a list of stages it waits for (default: the one before it)
   tp.stages.forEach((st, i, a) => { if (!st.id) st.id = newSid(); if (!st.after) st.after = i ? [a[i-1].id] : []; });
@@ -1320,6 +1310,9 @@ S.templates.forEach(ensureStageIds);
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
+const laterOpen = () => S.later.filter(n => n.status === 'open');
+const lbl = (list, k, d = '') => (list.find(x => x[0] === k) || [k, d])[1]; // label for a key in a [key, label] table
+const pressOnly = el => el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId = id => S.tasks.find(t => t.id === id);
 const newId = p => p + (S.nextId++);
@@ -1571,9 +1564,9 @@ function columnHTML(day, single){
   const doneTasks = doneHere.filter(l => l.kind === 'task').length, doneSteps = doneHere.filter(l => l.kind === 'step').length, doneOther = doneHere.filter(l => l.kind === 'other').length;
   if (past){ body = '<div class="empty">Day wrapped up.</div>'; count = doneTasks + ' done'; }
   else {
-    const {items, overflow} = schedule(day);
+    const {items, overflow} = schedule(day); if (isToday) render.today = {overflow};
     if (isToday){
-      const [mid, mtext] = thisMantra();
+      const mtext = thisMantra()[1];
       if (!(S.checkin[day] && S.checkin[day].skipped)) body += checkinHTML();
       if (has('mantras')) body += `<div class="mantra" data-act="mantras" role="button" tabindex="0"><span class="ml">This week's mantra</span><b>"${esc(mtext)}"</b>${S.mantraUsed[day] ? '<span class="chip okc">Used today</span>' : '<button class="btn small" data-act="mused">I used it</button>'}</div>`;
       if (S.light[day]) body += `<div class="lightnote"><span style="flex:1;min-width:150px"><b>${S.light[day].reset ? 'Day reset.' : 'Light day.'}</b> ${S.light[day].reset ? 'Just your essentials now' : 'Only what\'s essential today'}${S.light[day].moved ? ', ' + S.light[day].moved + ' task' + (S.light[day].moved > 1 ? 's' : '') + ' moved to ' + DAYS[S.light[day].target] : ''}${S.light[day].stepped ? ', ' + S.light[day].stepped + ' routine' + (S.light[day].stepped > 1 ? 's' : '') + ' stepped down' : ''}. Longer breaks, softer reminders.</span><button class="btn small" data-act="lighttoggle" data-day="${day}">Undo</button></div>`;
@@ -1626,7 +1619,7 @@ function render(){
   if (week && !render.scrolled){ render.scrolled = true; const tc = board.querySelector('.col.today'); if (tc) board.scrollLeft = Math.max(0, tc.offsetLeft - 16); }
   if (io){ io.disconnect(); board.querySelectorAll('.card,.panel').forEach(el => io.observe(el)); }
   else board.querySelectorAll('.card,.panel').forEach(el => el.classList.add('inview'));
-  const {overflow} = schedule(S.day), ban = $('#banner');
+  const {overflow} = render.today || schedule(S.day), ban = $('#banner'); render.today = null;
   if (overflow.length){ ban.hidden = false; ban.innerHTML = `<strong>Today is overbooked.</strong> ${overflow.length} task${overflow.length>1?'s don\'t':' doesn\'t'} fit. <button class="btn small" data-act="pushlater">Move later-due tasks to tomorrow</button> <button class="btn small ghost" data-act="resetday">Today isn't working</button>`; }
   else ban.hidden = true;
   live(); updateTabs(); save();
@@ -1641,7 +1634,7 @@ function focusOpacity(ctx){
   return .22;
 }
 function live(){
-  $('#clock').textContent = DAYS[S.day] + ' ' + fmt(S.now);
+  $('#clock').textContent = stamp();
   document.querySelectorAll('.card[data-ctx]').forEach(c => c.style.opacity = focusOpacity(c.dataset.ctx));
   const t = byId(S.currentId);
   if (t){ const e = estOf(t), p = Math.min(1, (t.spent||0)/e);
@@ -1667,9 +1660,13 @@ function tick(){
         if (S.workSince >= st.breakEvery && !S.breakDue){ S.breakDue = {reason:fmtDur(st.breakEvery) + ' of focus. Time for a break.'}; cue(3); toast('Break time', st.breakLock ? 'Check-offs are paused until you take it.' : 'Pick a break when you reach a stopping point.'); render(); }
       }
     }
-    [st.workStart, st.workEnd, st.freshEnd].forEach(b => { if (S.now - dMin < b && S.now >= b) render(); });
-    if (!$('#laterPop').innerHTML && !$('#sheetRoot').innerHTML){ const n = laterDue(); if (n) showLaterPop(n); }
-    transitionWarnings(S.now - dMin); whenTimeTriggers(S.now - dMin); checkinTriggers(S.now - dMin); roomTick(); drawLock(); syncSound();
+    if (Math.floor(S.now) !== Math.floor(tick.lastNow ?? S.now - dMin)){ // minute-level checks: once per demo minute, not every frame
+      const prev = tick.lastNow ?? S.now - dMin; tick.lastNow = S.now;
+      if ([st.workStart, st.workEnd, st.freshEnd].some(b => prev < b && S.now >= b)) render();
+      if (!$('#laterPop').childElementCount && !$('#sheetRoot').childElementCount){ const n = laterDue(); if (n) showLaterPop(n); }
+      transitionWarnings(prev); whenTimeTriggers(prev); checkinTriggers(prev); drawLock();
+    }
+    roomTick(); syncSound();
     live();
   }
   requestAnimationFrame(tick);
@@ -1692,7 +1689,7 @@ const PACKS = {
   bells:{name:'Bright bells', unlock:100, type:'sine', small:[[1318.5,1760],[1174.66,1567.98],[1396.9,2093]], big:[1046.5,1318.5,1567.98,2093]}};
 function chime(big){
   if (!S.settings.sound) return;
-  const pk = PACKS[(S.rewards && S.rewards.pack) || 'classic'] || PACKS.classic, set = big ? pk.big : pk.small[Math.floor(Math.random() * pk.small.length)];
+  const pk = PACKS[S.rewards.pack] || PACKS.classic, set = big ? pk.big : pk.small[Math.floor(Math.random() * pk.small.length)];
   tone(set, big ? .08 : .07, pk.type === 'sine' ? .16 : .12, pk.type, pk.sweep);
 }
 const PRAISE = ['Nice.', 'Got it.', 'Boom.', 'One more down.', 'Look at you go.', 'That counts.', 'Clean.', 'Done and done.', 'Momentum.'];
@@ -1908,7 +1905,6 @@ function gTag(words){
   return tags;
 }
 function gTag1(raw, i, words, prevTag){
-  {
     const w = raw.toLowerCase().replace(/[’']s$/, '').replace(/[^a-z0-9-]/g, '');
     if (!w || /^\d/.test(w) && !/(st|nd|rd|th)$/.test(w)) return 'x';
     if (G_STOP.has(w)) return 'f';
@@ -1918,7 +1914,6 @@ function gTag1(raw, i, words, prevTag){
     if (gIsVerb(w) && !afterNoun && (i === 0 || !['the', 'a', 'an', 'my', 'your', 'our', 'their', 'this', 'that'].includes(prev)) && (!/ing$/.test(w) || i === 0)) return 'v';
     if (/ly$/.test(w) && w.length > 4) return 'f';
     return w.length >= 3 || /^[A-Z]/.test(raw) ? 'n' : 'f';
-  }
 }
 // Turn plain text into styled HTML. mode: 'key' marks the first verb and the noun right after it in each phrase;
 // 'full' marks every verb, noun and adjective. Function words can be dimmed for variable weight.
@@ -1965,7 +1960,7 @@ function applyGram(root){
   });
 }
 let gramQueued = false;
-new MutationObserver(() => { if (gramQueued) return; gramQueued = true; requestAnimationFrame(() => { gramQueued = false; applyGram(); }); })
+new MutationObserver(recs => { if (gramQueued || recs.every(r => [...r.addedNodes].every(n => n.nodeType !== 1 || n.classList.contains('gtext')))) return; gramQueued = true; requestAnimationFrame(() => { gramQueued = false; applyGram(); }); })
   .observe(document.body, {childList:true, subtree:true});
 
 /* Focus reader: one short phrase at a time in the same spot, so the eyes don't have to travel
@@ -2016,7 +2011,7 @@ function doneSoFarHTML(t){
     </div>` : ''}`;
 }
 function reopenTask(t){
-  t.done = false; t.day = S.day; t.steps.forEach(x => {}); const li = S.log.map(l => l.taskId === t.id && l.kind === 'task').lastIndexOf(true); if (li > -1) S.log.splice(li, 1);
+  t.done = false; t.day = S.day; const li = S.log.map(l => l.taskId === t.id && l.kind === 'task').lastIndexOf(true); if (li > -1) S.log.splice(li, 1);
   render(); toast('Task reopened', '"' + t.title + '" is back on today\'s board.');
 }
 
@@ -2046,9 +2041,9 @@ function blockContacts(t){
   return out;
 }
 const REACH = [['none', 'Not yet'], ['call', 'Called'], ['email', 'Emailed'], ['text', 'Texted'], ['vm', 'Left a message'], ['person', 'Talked in person']];
-const reachLabel = k => (REACH.find(r => r[0] === k) || ['', ''])[1];
+const reachLabel = k => lbl(REACH, k);
 function blockMsg(t, d){
-  const cat = (BLOCK_CATS.find(c => c[0] === d.cat) || ['', 'Something else'])[1], delay = (BLOCK_DELAYS.find(c => c[0] === d.delay) || ['', 'Not sure yet'])[1];
+  const cat = lbl(BLOCK_CATS, d.cat, 'Something else'), delay = lbl(BLOCK_DELAYS, d.delay, 'Not sure yet');
   const later = delayedBy(t), att = d.attempts || [];
   return `Roadblock on "${t.title}"\nWhy: ${cat}${d.text ? ': ' + d.text : ''}` + (d.who ? `\nWaiting on: ${d.who.name} (${d.who.kind === 'Other' ? 'outside contact' : d.who.kind.toLowerCase()}${d.who.org ? ', ' + d.who.org : ''})` : '')
     + (d.who ? '\nContacted: ' + (att.length ? att.map(a => reachLabel(a.how) + ' ' + a.when).join(', ') : 'not yet') : '')
@@ -2094,12 +2089,12 @@ function openRoadblock(t){
 }
 function blkDraft(){
   const b = S._blk, att = b.attempts.slice();
-  if (b.reach !== 'none') att.push({how:b.reach, when:DAYS[S.day] + ' ' + fmt(S.now)});
+  if (b.reach !== 'none') att.push({how:b.reach, when:stamp()});
   return {cat:b.cat, delay:b.delay, who:b.who, attempts:att, text:($('#blkText') || {}).value ? $('#blkText').value.trim() : '', help:($('#blkHelp') || {}).value ? $('#blkHelp').value.trim() : ''};
 }
 function blockNoteHTML(t){
   const b = t.roadblock; if (!b) return '';
-  const cat = (BLOCK_CATS.find(c => c[0] === b.cat) || ['', ''])[1], delay = (BLOCK_DELAYS.find(c => c[0] === b.delay) || ['', ''])[1], att = b.attempts || [];
+  const cat = lbl(BLOCK_CATS, b.cat), delay = lbl(BLOCK_DELAYS, b.delay), att = b.attempts || [];
   const crm = b.who && (S.crm || []).some(r => r.name === b.who.name);
   return `<div class="blocknote"><b>Roadblock:</b> ${esc(cat)}${b.text ? ': ' + esc(b.text) : ''}. Expected delay: ${esc(delay.toLowerCase())}.
     ${b.who ? `<div class="blkwho"><span>Waiting on <b>${esc(b.who.name)}</b>${b.who.sub ? ' · ' + esc(b.who.sub) : ''} <span class="ckind k-${esc(b.who.kind)}">${esc(b.who.kind)}</span></span>
@@ -2191,7 +2186,7 @@ const FOCUS_HOURS = {morning:[9 * 60, 13 * 60], midday:[11 * 60, 15 * 60], after
 function openResetDay(){
   const left = S.tasks.filter(t => t.day === S.day && !t.done && isMine(t) && t.status !== 'waiting');
   const score2 = t => (t.id === S.currentId ? 100 : 0) + (t.due != null && t.due <= S.day ? 50 : 0) + t.prio * 5 + (t.cadence && t.missed ? 4 : 0);
-  const keep = new Set(left.slice().sort((a, b) => score2(b) - score2(a)).slice(0, Math.min(3, left.length)).filter(t => score2(t) >= 15 || left.length <= 3).map(t => t.id));
+  const keep = new Set(left.slice().sort((a, b) => score2(b) - score2(a)).slice(0, 3).filter(t => score2(t) >= 15 || left.length <= 3).map(t => t.id));
   openSheet(`<h2>Today isn't working?</h2>
     <p class="note">That happens. Let's shrink today to what matters. Moving things is planning, not failing.</p>
     <div class="field" style="margin-top:10px"><label>Keep up to three things today</label>
@@ -2281,7 +2276,7 @@ function openReview(){
       <div class="rvlist">${list.map(t => { const d = R.decided[t.id]; return `<div class="rvrow ${d ? 'decided' : ''}"><span>${esc(t.title)}<small>${t.rolled ? 'Moved ' + t.rolled + ' time' + (t.rolled > 1 ? 's' : '') : 'Past due'}${d ? ' · ' + d : ''}</small></span>
         ${d ? '' : `<button class="btn small" data-act="rvkeep" data-id="${t.id}">Next week</button><button class="btn small" data-act="rvsmall" data-id="${t.id}">Make it smaller</button><button class="btn small ghost" data-act="rvdrop" data-id="${t.id}">Drop it</button>`}</div>`; }).join('')}</div>${nav('Next')}`;
   } else if (R.step === 2){
-    const open = (S.later || []).filter(n => n.status === 'open');
+    const open = laterOpen();
     body = `${dots}<h1>Empty your Later pocket</h1><p class="lede2">${open.length ? 'Quick decisions. Keep what matters, toss the rest.' : 'Your pocket is already empty.'}</p>
       <div class="rvlist">${open.map(n => `<div class="rvrow"><span>${esc(n.text)}<small>${esc(DAYS[n.ctx.day] + ' ' + fmt(n.ctx.min))}</small></span><button class="btn small" data-act="rvltask" data-id="${n.id}">Make it a task</button><button class="btn small ghost" data-act="rvltoss" data-id="${n.id}">Toss</button></div>`).join('')}</div>${nav('Next')}`;
   } else if (R.step === 3){
@@ -2329,28 +2324,27 @@ function weekTopHTML(){
 // In the real app: Apple's Screen Time API (FamilyControls / ManagedSettings) shields the apps you pick while a task runs.
 // Cueue never learns which apps you open; it only knows a shield was shown. Android: usage access + overlay. Computer: browser extension.
 const SHIELD_APPS = ['Instagram', 'TikTok', 'YouTube', 'Reddit', 'X', 'News', 'Games', 'Shopping', 'Email'];
-function shieldCfg(){ S.settings.shield = S.settings.shield || {mode:'auto', strict:'gentle', apps:SHIELD_APPS.slice(0, 5)}; return S.settings.shield; }
+const shieldCfg = () => S.settings.shield;
 function shieldActive(){ const c = shieldCfg(); if (c.mode === 'off' || S.brk) return false; return c.mode === 'auto' ? !!(S.currentId && !S.paused) : !!S.shieldOn; }
 function shieldChip(){
   const c = shieldCfg(), on = shieldActive();
   return `<button class="shieldchip ${on ? '' : 'off'}" data-act="shieldtoggle" title="Distraction shield">${ICON.lock}${on ? 'Shield on' : c.mode === 'off' ? 'Shield off' : 'Shield ready'} · ${appBank()}/${BANK_GOAL} min</button>`;
 }
 function openShield(app){
-  const t = byId(S.currentId), c = shieldCfg(), left = t ? Math.max(0, Math.ceil(estOf(t) - (t.spent || 0))) : 0;
-  S._shield = {app, wait:c.strict === 'gentle' ? 5 : -1};
+  const t = byId(S.currentId), c = shieldCfg();
+  S._shield = {app};
   const pitch = shieldPitch(t, app);
   $('#shieldRoot').innerHTML = `<div class="shieldwrap" role="alertdialog" aria-label="${esc(app)} is shielded"><div class="shieldbox">
     <span class="applabel">${ICON.lock} ${esc(app)} is shielded</span>
 
     <div class="breathe2"><span class="orb" id="shOrb"></span><span class="ring2" id="shRing"></span><b id="shPhase">Get ready<small>${c.pause || 15} seconds</small></b></div>
-    <small id="shTip"></small>
     <button class="sbtn main" data-act="shieldback">${esc(pitch.cta)}</button>
     <button class="sbtn alt" data-act="shieldjot">Jot it for later instead</button>
     ${bankMeterHTML()}
     ${appBank() >= BANK_GOAL ? `<button class="sbtn through" data-act="breakthrough">Break through: 15 min of app time</button>` : ''}
     ${c.strict === 'gentle' ? `<button class="sbtn alt" data-act="shieldopen" id="shOpen" disabled data-ok="${appBank() >= 5 ? 1 : 0}">${appBank() >= 5 ? 'Use 5 banked min for ' + esc(app) : 'Open needs 5 banked min (you have ' + appBank() + ')'}</button>` : `<small>Firm shield: ${appBank() >= BANK_GOAL ? 'use your banked 15 minutes above, or wait for a break.' : 'it opens at your next break, or when you have 15 minutes banked.'}</small>`}
   </div></div>`;
-  breatheGuide(c.pause || 15, () => { const tip = $('#shTip'); if (!tip) return;  const o = $('#shOpen'); if (o && o.dataset.ok === '1') o.disabled = false; });
+  breatheGuide(c.pause || 15, () => { const o = $('#shOpen'); if (o && o.dataset.ok === '1') o.disabled = false; });
 }
 
 // Breathing guide: exhale-focused "cyclic sighs" (in through the nose, a short extra sip, a long slow exhale).
@@ -2381,13 +2375,12 @@ function breatheGuide(total, done){
 // Private: never shared with a team or manager. Taking meds sets today's focus window; low energy or rough sleep offers a lighter day.
 const ENERGY = ['', 'Low', 'Meh', 'Okay', 'Good', 'High'];
 const ci = () => S.checkin[S.day] || (S.checkin[S.day] = {});
-const hm = m => fmt(Math.round(m));
 function medWindow(c){ return c && c.meds === 'taken' && c.medAt != null ? [c.medAt + S.settings.medOn, c.medAt + S.settings.medDur] : null; }
 function checkinHTML(){
   const c = ci(), st = S.settings;
   if (c.done){
     const w = medWindow(c);
-    return `<div class="ci donec"><span><b>Check-in:</b> energy ${ENERGY[c.energy] || '–'}${c.sleep ? ' · sleep ' + c.sleep : ''}${c.meds === 'taken' ? ' · meds ' + hm(c.medAt) : c.meds === 'skipped' ? ' · no meds today' : ''}${w ? ' · focus window ' + hm(w[0]) + '–' + hm(w[1]) : ''}</span><button class="btn small ghost" data-act="ciedit">Edit</button></div>
+    return `<div class="ci donec"><span><b>Check-in:</b> energy ${ENERGY[c.energy] || '–'}${c.sleep ? ' · sleep ' + c.sleep : ''}${c.meds === 'taken' ? ' · meds ' + fmt(c.medAt) : c.meds === 'skipped' ? ' · no meds today' : ''}${w ? ' · focus window ' + fmt(w[0]) + '–' + fmt(w[1]) : ''}</span><button class="btn small ghost" data-act="ciedit">Edit</button></div>
       ${c.suggest ? `<div class="ci"><div class="suggest"><span style="flex:1 1 180px">${c.energy <= 2 ? 'Low energy' : 'Rough night'}. Want a lighter day? Only essentials, longer breaks.</span><button class="btn small" data-act="cilight">Lighten today</button><button class="btn small ghost" data-act="cikeep">Keep it as is</button></div></div>` : ''}`;
   }
   const opt = (k, v, l) => `<button data-act="ciset" data-k="${k}" data-v="${v}" aria-pressed="${String(c[k]) === String(v)}">${l}</button>`;
@@ -2406,7 +2399,7 @@ function applyCheckin(){
 function checkinTriggers(prev){
   const c = S.checkin[S.day]; if (!c || !c.done) return;
   const w = medWindow(c);
-  if (w && prev < w[1] - 15 && S.now >= w[1] - 15){ cue(1); toast('Meds may wear off around ' + hm(w[1]), 'Cueue lined up lighter tasks for after that.'); note('Focus window ends around ' + hm(w[1]), 'Lighter tasks are planned for later today.', 'bell', null); }
+  if (w && prev < w[1] - 15 && S.now >= w[1] - 15){ cue(1); toast('Meds may wear off around ' + fmt(w[1]), 'Cueue lined up lighter tasks for after that.'); note('Focus window ends around ' + fmt(w[1]), 'Lighter tasks are planned for later today.', 'bell', null); }
   if (c.mid == null && prev < 14 * 60 && S.now >= 14 * 60 && !$('#whenRoot').innerHTML){
     $('#whenRoot').innerHTML = `<div class="whenpop" role="dialog" aria-label="Afternoon check-in"><div class="lab">Quick check</div><p>How's your energy now?</p>
       <div class="actions" style="margin:0">${[[2, 'Low'], [3, 'Okay'], [4, 'Good']].map(([v, l]) => `<button class="btn" data-act="cimid" data-v="${v}">${l}</button>`).join('')}</div></div>`; }
@@ -2420,11 +2413,11 @@ const appBank = () => S.appBank.min;
 function earnApp(min, why, quiet){
   const before = S.appBank.min; S.appBank.min = Math.min(BANK_MAX, before + min);
   const got = S.appBank.min - before; if (!got) return;
-  S.appBank.log.unshift({why, min:got, when:DAYS[S.day] + ' ' + fmt(S.now)}); S.appBank.log = S.appBank.log.slice(0, 12);
+  S.appBank.log.unshift({why, min:got, when:stamp()}); S.appBank.log = S.appBank.log.slice(0, 12);
   if (before < BANK_GOAL && S.appBank.min >= BANK_GOAL) setTimeout(() => toast('15 minutes of app time earned', 'Break through the shield any time for 15 uninterrupted minutes.'), 1900);
   else if (!quiet) setTimeout(() => toast('+' + got + ' min app time', S.appBank.min + ' of ' + BANK_GOAL + ' banked'), 2400);
 }
-function spendApp(min, why){ S.appBank.min = Math.max(0, S.appBank.min - min); S.appBank.log.unshift({why, min:-min, when:DAYS[S.day] + ' ' + fmt(S.now)}); }
+function spendApp(min, why){ S.appBank.min = Math.max(0, S.appBank.min - min); S.appBank.log.unshift({why, min:-min, when:stamp()}); }
 function bankMeterHTML(){ const m = appBank(); return `<div class="bankmeter"><span>${m >= BANK_GOAL ? 'App time banked: ' + m + ' min. 15 ready to use' : 'App time banked: ' + m + ' of ' + BANK_GOAL + ' min'}</span><div class="bm"><i style="width:${Math.min(100, Math.round(100 * m / BANK_GOAL))}%"></i></div></div>`; }
 function bankBoxHTML(){
   const m = appBank();
@@ -2469,7 +2462,7 @@ function openRooms(){
   openPage('rooms', [['Board', 'board'], ['Focus rooms', 'rooms']], `<h1>Focus rooms</h1>
     <p class="lede">Starting is easier when someone else is working too. Join a room, see who's focusing, and get to it. No talking needed.</p>
     <div class="rooms">${ROOMS.map(r => { const ppl = roomPeople(r.id); return `<div class="room"><h3>${esc(r.name)}</h3><p>${esc(r.sub)}</p>
-      ${r.count ? `<div style="display:flex;align-items:center;gap:12px"><span class="faces">${ppl.slice(0, 5).map(x => `<span style="background:${x.c}">${esc(x.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</span>`).join('')}</span><span class="livedot">${r.count} focusing</span></div>` : '<span class="note">Just you and the timer</span>'}
+      ${r.count ? `<div style="display:flex;align-items:center;gap:12px"><span class="faces">${ppl.slice(0, 5).map(x => `<span style="background:${x.c}">${esc(initials(x.n))}</span>`).join('')}</span><span class="livedot">${r.count} focusing</span></div>` : '<span class="note">Just you and the timer</span>'}
       <div class="actions" style="margin-top:2px">${[25, 50, 90].map(m => `<button class="btn small ${m === 50 ? 'primary' : ''}" data-act="roomjoin" data-id="${r.id}" data-m="${m}">${m} min</button>`).join('')}</div></div>`; }).join('')}</div>
     <p class="note" style="margin-top:14px">Research on working alongside others ("body doubling") is still early: people with ADHD often say it helps them start, and some find others distracting. Try it and see.</p>`, {refresh: openRooms});
 }
@@ -2485,7 +2478,7 @@ function openRoom(){
           ${shieldChip()}</div></div></div>
     <div class="people">
       <div class="person me"><span class="pav" style="background:var(--accent)">ME</span><b>You</b><small>${R.share && t ? esc(t.title) : 'Working'}</small></div>
-      ${ppl.map((x, i) => `<div class="person" id="rp${i}"><span class="pav" style="background:${x.c}">${esc(x.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><b>${esc(x.n)}</b><small>${esc(x.w)}</small></div>`).join('')}
+      ${ppl.map((x, i) => `<div class="person" id="rp${i}"><span class="pav" style="background:${x.c}">${esc(initials(x.n))}</span><b>${esc(x.n)}</b><small>${esc(x.w)}</small></div>`).join('')}
     </div>
     <div class="actions" style="margin-top:16px">${ppl.length ? '<button class="btn small" data-act="roomwave">Wave to the room</button>' : ''}<div class="spacer"></div><button class="btn small ghost" data-act="roomleave">Leave room</button></div>`, {refresh: openRoom});
 }
@@ -2493,7 +2486,8 @@ let roomBeat = 0;
 function roomTick(){
   const R = S.room; if (!R) return;
   const el = S.now - R.start, ring = $('#roomRing');
-  if (ring){ ring.style.setProperty('--p', Math.min(1, el / R.len).toFixed(3)); $('#roomLeft').textContent = Math.max(0, Math.ceil(R.len - el)); }
+  const shown = Math.max(0, Math.ceil(R.len - el));
+  if (ring && shown !== roomTick.shown){ roomTick.shown = shown; ring.style.setProperty('--p', Math.min(1, el / R.len).toFixed(3)); $('#roomLeft').textContent = shown; }
   const beat = Math.floor(el / 6);
   if (beat > roomBeat){ roomBeat = beat; const ppl = roomPeople(R.id); if (ppl.length && ring){ const i = Math.floor(Math.random() * ppl.length), card = $('#rp' + i);
     if (card){ card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); card.querySelector('small').textContent = ['Checked off a step', 'Finished a task', 'Back from a break', ppl[i].w][Math.floor(Math.random() * 4)]; } } }
@@ -2511,13 +2505,10 @@ function endRoom(full){
 }
 // soft background sound, made in the app: brown noise or rain
 let amb = null, ambKind = null, ambGain = null;
-const SOUNDS = [['off', 'Off'], ['brown', 'Brown noise'], ['pink', 'Pink noise'], ['white', 'White noise'], ['rain', 'Rain']];
-function ambient(kind, vol){
-  try {
-    if (amb){ amb.forEach(n => { try { n.stop(); } catch(e) {} }); amb = null; } ambKind = kind || null; ambGain = null; if (!kind || kind === 'off') { ambKind = null; return; }
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
-    const len = actx.sampleRate * 3, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
-    let last = 0, b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+const NOISE = {};
+function noiseBuffer(kind){
+  const len = actx.sampleRate * 3, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+  let last = 0, b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
     for (let i = 0; i < len; i++){
       const w = Math.random() * 2 - 1;
       if (kind === 'brown'){ last = (last + .02 * w) / 1.02; d[i] = last * 3.2; }
@@ -2525,10 +2516,18 @@ function ambient(kind, vol){
       else if (kind === 'white') d[i] = w * .5;
       else d[i] = w * (Math.random() < .002 ? 1 : .35); // rain: soft hiss with occasional drops
     }
+  return buf;
+}
+const SOUNDS = [['off', 'Off'], ['brown', 'Brown noise'], ['pink', 'Pink noise'], ['white', 'White noise'], ['rain', 'Rain']];
+function ambient(kind, vol){
+  try {
+    if (amb){ amb.forEach(n => { try { n.stop(); } catch(e) {} }); amb = null; } ambKind = kind || null; ambGain = null; if (!kind || kind === 'off') { ambKind = null; return; }
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+    const buf = NOISE[kind] || (NOISE[kind] = noiseBuffer(kind));
     const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
     src.buffer = buf; src.loop = true;
     f.type = kind === 'brown' ? 'lowpass' : kind === 'rain' ? 'bandpass' : 'lowpass'; f.frequency.value = kind === 'brown' ? 500 : kind === 'rain' ? 1800 : kind === 'pink' ? 6000 : 9000;
-    const base = {brown:.22, pink:.16, white:.06, rain:.08}[kind] || .1, v = vol == null ? ((S.settings.fsound || {}).vol ?? .5) : vol;
+    const base = {brown:.22, pink:.16, white:.06, rain:.08}[kind] || .1, v = vol == null ? S.settings.fsound.vol : vol;
     g.gain.value = base * v * 2; ambGain = {g, base};
     src.connect(f).connect(g).connect(actx.destination); src.start(); amb = [src];
   } catch(e) {}
@@ -2536,13 +2535,13 @@ function ambient(kind, vol){
 function setAmbVol(v){ if (ambGain) ambGain.g.gain.value = ambGain.base * v * 2; }
 // Focus sounds: play while a task is running (if set to automatic or turned on), stop on breaks and pauses.
 function soundWanted(){
-  const f = S.settings.fsound || {kind:'off'}; if (f.kind === 'off' || S.room) return null;
+  const f = S.settings.fsound; if (f.kind === 'off' || S.room) return null;
   const working = !!(S.currentId && !S.paused && !S.brk);
   return working && (f.auto || S.soundOn) ? f.kind : null;
 }
 function syncSound(){ if (S.room) return; const want = soundWanted(); if (want !== ambKind) ambient(want); }
 function soundChip(){
-  const f = S.settings.fsound || {kind:'off'}, on = !!soundWanted(), name = (SOUNDS.find(x => x[0] === f.kind) || ['', 'Sound'])[1];
+  const f = S.settings.fsound, on = !!soundWanted(), name = lbl(SOUNDS, f.kind, 'Sound');
   return `<button class="soundchip ${on ? '' : 'off'}" data-act="soundtoggle" title="Focus sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${f.kind === 'off' ? 'Sound off' : on ? name : name + ' (off)'}</button>`;
 }
 
@@ -2552,9 +2551,9 @@ const MOVES = {
   stand:[['March in place', 'Lift your knees and swing your arms.'], ['Shoulder rolls', 'Big slow circles, then the other way.'], ['Desk push-ups', 'Hands on the desk edge, slow and steady.'], ['Sit-to-stands', 'Stand up, sit down, slowly.'], ['Side stretch', 'Reach one arm over your head, then the other.'], ['Calf raises', 'Up on your toes, then slowly down.']],
   seat:[['Seated march', 'Lift one knee, then the other.'], ['Shoulder rolls', 'Big slow circles, then the other way.'], ['Seated twist', 'Turn gently to each side.'], ['Arm reaches', 'Reach up high, then out in front.'], ['Ankle circles', 'Circle each foot both ways.'], ['Neck stretch', 'Ear toward shoulder, each side.']]};
 const MOVE_SEC = 30;
-const FIG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4" r="2"/><path d="M12 6v7M12 9l-4 3M12 9l4 3M12 13l-3 7M12 13l3 7"/></svg>';
 let mv = null;
 function openMove(mode){
+  if (mv) clearInterval(mv.timer);
   mv = {mode:mode || (S.settings.moveSeat ? 'seat' : 'stand'), i:0, left:MOVE_SEC, paused:false, timer:null};
   drawMove(); mv.timer = setInterval(moveTick, 1000);
 }
@@ -2589,7 +2588,6 @@ function endMove(full){
 }
 
 /* ---------- Layered rewards ---------- */
-/* ---------- Layered rewards ---------- */
 const STICKERS = [
   ['first', 'First task', 'Finish your first task', '#3B55F0', 'done'],
   ['early', 'Early bird', 'First task done by 9:45', '#E08A00', 'star'],
@@ -2610,7 +2608,7 @@ function addSticker(id){
   setTimeout(() => toast('New sticker: ' + st[1], st[2] + '. See it in Rewards.'), 900); return true;
 }
 function showSurprise(title, sub, kind){
-  const R = S.rewards; R.lastSurprise = S.day * 1440 + S.now; R.surprises.unshift({title, sub, when:DAYS[S.day] + ' ' + fmt(S.now)}); R.surprises = R.surprises.slice(0, 8);
+  const R = S.rewards; R.lastSurprise = S.day * 1440 + S.now; R.surprises.unshift({title, sub, when:stamp()}); R.surprises = R.surprises.slice(0, 8);
   $('#surpriseRoot').innerHTML = `<div class="surprise ${kind || ''}" role="status"><span class="sic">${kind === 'comeback' ? ICON.leaf : ICON.star}</span><div><b>${esc(title)}</b><span>${esc(sub)}</span></div></div>`;
   confetti(innerWidth / 2, innerHeight - 140, 90, 7); chime(true); cue(2);
   clearTimeout(showSurprise.t); showSurprise.t = setTimeout(() => { const el = $('#surpriseRoot .surprise'); if (el){ el.classList.add('out'); setTimeout(() => $('#surpriseRoot').innerHTML = '', 400); } }, 4200);
@@ -2666,18 +2664,18 @@ function rewardsTop(){
         <div class="kv"><span>Kudos received</span><span>${kud}</span></div>
         <div class="kv"><span>Treats taken</span><span>${(R.taken || []).length}</span></div>
         <div class="kv"><span>Rough days you kept a routine going</span><span>${S.paceKept || 0}</span></div>
-        <div class="kv"><span>Times you came back from a distraction</span><span>${(S.shieldStats || {}).bounced || 0}</span></div>
+        <div class="kv"><span>Times you came back from a distraction</span><span>${S.shieldStats.bounced || 0}</span></div>
         <div class="kv"><span>Minutes in focus rooms</span><span>${R.focusMin || 0}</span></div>
         <p class="note" style="margin-top:8px">Your work moves other people's work forward. This is where you see it.</p></div>
       ${bankBoxHTML()}
       <div class="box"><h3>Surprises</h3>${R.surprises.length ? R.surprises.slice(0, 4).map(x => `<div class="kv"><span>${esc(x.title)}</span><span>${esc(x.when)}</span></div>`).join('') : '<p class="note">They show up now and then when you do something worth noticing. No schedule, no pressure.</p>'}
         <div class="actions" style="margin-top:10px"><button class="btn small" data-act="demosurprise">Preview a surprise</button><button class="btn small" data-act="democomeback">Preview a comeback</button></div></div>
     </div>
-    <div class="sec"><h4>Stickers</h4><div class="stickers">${STICKERS.map(([id, name, how, col, ic]) => { const has = R.stickers.includes(id); return `<div class="stk ${has ? '' : 'locked'}"><span class="disc" style="background:${col}">${ICON[ic] || ICON.star}</span>${esc(name)}<small>${esc(how)}</small></div>`; }).join('')}</div></div>`;
+    <div class="sec"><h4>Stickers</h4><div class="stickers">${STICKERS.map(([id, name, how, col, ic]) => { const has = R.stickers.includes(id); return `<div class="stk ${has ? '' : 'locked'}"><span class="disc" ${has ? `style="background:${col}"` : ''}>${ICON[ic] || ICON.star}</span>${esc(name)}<small>${esc(how)}</small></div>`; }).join('')}</div></div>`;
 }
 
 /* ---------- Lock screen preview: Live Activity, Dynamic Island and Watch ---------- */
-function nextEvent(){ return eventsFor(S.day).filter(e => e.kind === 'event' && e.start > S.now).sort((a, b) => a.start - b.start).map(e => ({start:e.start, title:e.ev.title}))[0]; }
+function nextEvent(){ const e = eventsFor(S.day).find(e => e.kind === 'event' && e.start > S.now); return e && {start:e.start, title:e.ev.title}; } // eventsFor is already sorted
 function lockHTML(){
   const t = byId(S.currentId), h = Math.floor(S.now / 60), m = Math.floor(S.now % 60), hh = ((h + 11) % 12) + 1, ev = nextEvent(), soon = ev && ev.start - S.now <= 10;
   let ring = 0, big = '', title = '', sub = '', rc = '', btns = '';
@@ -2699,7 +2697,7 @@ function lockHTML(){
   return `<div class="lockwrap" role="dialog" aria-label="Lock screen preview">
     <div class="lockphone">${isl}
       <div class="locktime">${hh}:${String(m).padStart(2, '0')}</div><div class="lockdate">${dateOf(S.day).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'})}</div>
-      <div class="lockwidgets"><button class="lwid jot" data-act="lkjot">${ICON.tmpl} Jot for later</button><button class="lwid" data-act="lklater">${ICON.tmpl} Later <small>${(S.later || []).filter(n => n.status === 'open').length}</small></button>${shieldActive() ? `<span class="lwid" style="cursor:default">${ICON.lock} App time <small>${appBank()}/${BANK_GOAL}</small></span>` : ''}</div>
+      <div class="lockwidgets"><button class="lwid jot" data-act="lkjot">${ICON.tmpl} Jot for later</button><button class="lwid" data-act="lklater">${ICON.tmpl} Later <small>${laterOpen().length}</small></button>${shieldActive() ? `<span class="lwid" style="cursor:default">${ICON.lock} App time <small>${appBank()}/${BANK_GOAL}</small></span>` : ''}</div>
       <div class="lockstack">${warn}${live}</div>
       ${S._lockJot ? lockJotHTML() : ''}${S._lockDone ? `<div class="lockdone">${esc(S._lockDone[0])}<small>${esc(S._lockDone[1])}</small></div>` : ''}
       <div class="lockbar"><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l-1 6H9z"/><path d="M9 8h6v13H9z"/></svg></span><button class="unlock" data-act="lkclose">Back to the app</button><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div>
@@ -2733,11 +2731,11 @@ function transitionWarnings(prev){
 const LATER_TIMERS = [[5, '5 min'], [15, '15 min'], [30, '30 min'], [60, '1 hr'], [120, '2 hr'], [240, '4 hr'], [480, '8 hr']];
 const LATER_MIN_SNOOZE = 5; // once the next wait would be under 5 minutes, there is no snooze: decide
 function laterWait(n){ return (n.first || 240) / Math.pow(2, n.snoozes); }
-function canSnooze(n){ return laterWait({first:n.first, snoozes: n.snoozes + 1}) >= LATER_MIN_SNOOZE; }
-function maxSnoozes(first){ let k = 0; while ((first || 240) / Math.pow(2, k + 1) >= LATER_MIN_SNOOZE) k++; return k; }
+// each snooze halves the wait; it can keep halving while the wait stays at least LATER_MIN_SNOOZE minutes
+const maxSnoozes = first => Math.max(0, Math.floor(Math.log2((first || 240) / LATER_MIN_SNOOZE)));
+const canSnooze = n => n.snoozes < maxSnoozes(n.first);
 function wrinkleLvl(n){ if (n.status === 'open' && !canSnooze(n)) return 4; const k = maxSnoozes(n.first); return k ? Math.min(3, Math.ceil(3 * n.snoozes / k)) : 0; }
-const waitTxt = m => m < 60 ? Math.round(m) + ' min' : fmtDur(m);
-function ladderTxt(first){ const out = []; for (let k = 0; k <= maxSnoozes(first); k++) out.push(waitTxt(first / Math.pow(2, k))); return out; }
+function ladderTxt(first){ const out = []; for (let k = 0; k <= maxSnoozes(first); k++) out.push(fmtDur(first / Math.pow(2, k))); return out; }
 function captureContext(){
   const ctx = {day:S.day, min:Math.round(S.now), where: page ? (page.crumbs[page.crumbs.length - 1][0]) : 'Board'};
   const t = byId(S.currentId);
@@ -2763,7 +2761,7 @@ function dueWhen(fromDay, fromMin, wait){ let d = fromDay, m = fromMin + wait; w
 function laterTagNow(){ return S.now >= S.settings.workStart && S.now < S.settings.workEnd ? 'work' : 'home'; }
 function laterDue(){
   const tagNow = laterTagNow();
-  return (S.later || []).find(n => n.status === 'open' && (n.dueDay < S.day || (n.dueDay === S.day && n.dueMin <= S.now)) && (n.tag === 'any' || n.tag === tagNow));
+  return S.later.find(n => n.status === 'open' && (n.dueDay < S.day || (n.dueDay === S.day && n.dueMin <= S.now)) && (n.tag === 'any' || n.tag === tagNow));
 }
 function updLadder(){ const el = $('#ltLadder'); if (!el) return; const l = ladderTxt(S._ltFirst);
   el.innerHTML = 'Reminders come after <b>' + l.join('</b>, then <b>') + '</b>' + (l.length > 1 ? ' (each snooze halves the wait)' : '') + '. After that, no snooze: make it a task, add it to a task, or toss it. Only during ' + (S._ltTag === 'any' ? 'your day' : S._ltTag + ' hours') + '.'; }
@@ -2795,7 +2793,7 @@ function paperHTML(n, opts){
     <div class="pctx">${ctxChips(n.ctx, n.media).map(x => `<span>${esc(x)}</span>`).join('')}<span>${n.tag === 'any' ? 'Any time' : n.tag === 'work' ? 'Work hours' : 'Home hours'}</span></div>
     <div class="pmeta"><span class="wrinkle" title="Snoozes used">${wr}</span> ${n.status === 'open' ? (canSnooze(n) ? 'Next reminder ' + DAYS[due.d % 7] + ' ' + fmt(due.m) : 'No snoozes left. Keep it or toss it') : n.status === 'task' ? 'Made into a task' : n.status === 'attached' ? 'Added to "' + esc(n.attachedTo || '') + '"' : 'Tossed'}</div>
     ${opts.actions !== false && n.status === 'open' ? `<div class="actions" style="margin-top:10px">
-      ${canSnooze(n) ? `<button class="btn small" data-act="lsnooze" data-id="${n.id}">Snooze ${waitTxt(laterWait({first:n.first, snoozes: n.snoozes + 1}))}</button>` : ''}
+      ${canSnooze(n) ? `<button class="btn small" data-act="lsnooze" data-id="${n.id}">Snooze ${fmtDur(laterWait({first:n.first, snoozes: n.snoozes + 1}))}</button>` : ''}
       <button class="btn small primary" data-act="ltask" data-id="${n.id}">Make it a task</button><button class="btn small" data-act="lattach" data-id="${n.id}">Add to a task</button>
       <button class="btn small ghost" data-act="ltoss" data-id="${n.id}" style="color:var(--hot)">Toss it</button></div>` : ''}</div>`;
 }
@@ -2805,22 +2803,22 @@ function showLaterPop(n){
     <div class="ptitle">From your Later pocket${canSnooze(n) ? '' : ' · decide now'}</div>
     <div class="ptext">${esc(n.text)}</div>
     <div class="pctx">${ctxChips(n.ctx, n.media).map(x => `<span>${esc(x)}</span>`).join('')}</div>
-    <div class="actions">${canSnooze(n) ? `<button class="btn small" data-act="lsnooze" data-id="${n.id}">Snooze ${waitTxt(laterWait({first:n.first, snoozes: n.snoozes + 1}))}</button>` : ''}
+    <div class="actions">${canSnooze(n) ? `<button class="btn small" data-act="lsnooze" data-id="${n.id}">Snooze ${fmtDur(laterWait({first:n.first, snoozes: n.snoozes + 1}))}</button>` : ''}
       <button class="btn small primary" data-act="ltask" data-id="${n.id}">Make it a task</button><button class="btn small" data-act="lattach" data-id="${n.id}">Add to a task</button>
       <button class="btn small ghost" data-act="ltoss" data-id="${n.id}" style="color:var(--hot)">Toss it</button></div></div></div>`;
   cue(canSnooze(n) ? 1 : 2);
 }
 function closeLaterPop(){ $('#laterPop').innerHTML = ''; }
 function openLater(){
-  const f = S.laterFilter || 'open', list = (S.later || []).filter(n => f === 'open' ? n.status === 'open' : n.status !== 'open').slice().reverse();
+  const f = S.laterFilter || 'open', list = S.later.filter(n => f === 'open' ? n.status === 'open' : n.status !== 'open').slice().reverse();
   openPage('later', [['Board', 'board'], ['Later pocket', 'later']], `<h1>Later pocket</h1>
     <p class="lede">Thoughts you parked so you could keep going. Each one comes back after the time you picked. Every snooze crumples the paper a little more and halves the wait. Once the next wait would be under 5 minutes, there's no snooze: make it a task, add it to one, or toss it.</p>
-    <div class="actions" style="margin:12px 0 16px"><button class="chipbtn" aria-pressed="${f === 'open'}" data-act="lfilter" data-v="open">In the pocket (${(S.later || []).filter(n => n.status === 'open').length})</button><button class="chipbtn" aria-pressed="${f === 'closed'}" data-act="lfilter" data-v="closed">Decided</button>
+    <div class="actions" style="margin:12px 0 16px"><button class="chipbtn" aria-pressed="${f === 'open'}" data-act="lfilter" data-v="open">In the pocket (${laterOpen().length})</button><button class="chipbtn" aria-pressed="${f === 'closed'}" data-act="lfilter" data-v="closed">Decided</button>
       <div class="spacer"></div>${f === 'open' && list.length ? '<button class="btn small" data-act="lnow">Remind me now (demo)</button>' : ''}</div>
     ${list.length ? `<div class="papers">${list.map(n => paperHTML(n)).join('')}</div>` : `<div class="empty2">${f === 'open' ? 'Nothing in your pocket. Tap the note icon at the top whenever a thought pops up.' : 'Nothing decided yet.'}</div>`}`,
     {right:'<button class="btn small primary" data-act="ltnew">+ Jot a thought</button>', refresh: openLater});
 }
-function updateLaterBadge(){ const b = $('#laterBadge'); if (!b) return; const n = (S.later || []).filter(x => x.status === 'open').length; b.hidden = !n; b.textContent = n; }
+function updateLaterBadge(){ const b = $('#laterBadge'); if (!b) return; const n = laterOpen().length; b.hidden = !n; b.textContent = n; }
 
 /* ---------- Light days ---------- */
 function lightenDay(day){
@@ -3039,7 +3037,7 @@ function openDrawer(){
     ${has('team') ? mi('org', 'org', 'Org chart & permissions') : ''}
     ${has('team') && LV[S.viewAs] >= 1 ? mi('crm', 'link', 'CRM connection') : ''}
     <div class="mgroup">Me</div>
-    ${mi('later', 'tmpl', 'Later pocket', (S.later || []).filter(n => n.status === 'open').length ? `<span class="cnt">${(S.later || []).filter(n => n.status === 'open').length}</span>` : '')}
+    ${mi('later', 'tmpl', 'Later pocket', laterOpen().length ? `<span class="cnt">${laterOpen().length}</span>` : '')}
     ${has('mantras') ? mi('mantras', 'idea', 'Mantras') : ''}
     ${has('rewards') ? mi('achievements', 'star', 'Rewards') : ''}
     ${has('insights') ? mi('insights', 'chart', 'Insights') : ''}
@@ -4105,7 +4103,7 @@ function saveAdd(){
     prio:+$('#fPrio').value, due: type==='due' ? first : null, cadence: type==='due' ? null : cadMap[type], day: type==='due' ? S.day : first, goalId: $('#fGoal').value || null,
     source: tmpl ? 'template' : 'manual', doneWhen: $('#fDone').value.trim() || aiDone(title), proof: $('#fProof').checked, split: $('#fSplit').checked || est >= 240, steps, notes:''};
   if (type === 'due' && first > S.day && diff < 3 && t.prio < 3) t.day = first;
-  if (S.pendingLater){ const n = (S.later || []).find(x => x.id === S.pendingLater); if (n){ n.status = 'task'; t.notes = 'From your Later pocket: ' + ctxChips(n.ctx, n.media).join(' · '); } S.pendingLater = null; }
+  if (S.pendingLater){ const n = S.later.find(x => x.id === S.pendingLater); if (n){ n.status = 'task'; t.notes = 'From your Later pocket: ' + ctxChips(n.ctx, n.media).join(' · '); } S.pendingLater = null; }
   S.tasks.push(t); closeSheet(); render();
   const el = document.querySelector(`.card[data-id="${t.id}"]`); if (el){ el.classList.add('pop'); el.scrollIntoView({block:'nearest', behavior:'smooth'}); }
   toast('Added: ' + title, (estIn ? '' : 'AI estimated ' + fmtDur(aiGuess) + ' and ') + 'Cueue re-planned ' + (t.day===S.day?'today':DAYS[t.day]) + '.');
@@ -4259,8 +4257,8 @@ document.addEventListener('click', ev => {
     case 'paceremove': { const t = byId($('#sheetRoot').dataset.task); delete t.pace; delete t.paceLvl; save(); render(); openTask(t); return; }
     case 'soundtoggle': { const f = S.settings.fsound; if (f.kind === 'off'){ openSettings(); return; }
       if (soundWanted()){ S.soundOn = false; if (f.auto){ f.auto = false; } } else { S.soundOn = true; }
-      syncSound(); save(); render(); toast(soundWanted() ? (SOUNDS.find(x => x[0] === f.kind) || [, ''])[1] + ' on' : 'Sound off', soundWanted() ? 'It stops on breaks and when you pause.' : ''); return; }
-    case 'fskind': S.settings.fsound.kind = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); ambient(null); syncSound(); save(); render(); return;
+      syncSound(); save(); render(); toast(soundWanted() ? lbl(SOUNDS, f.kind) + ' on' : 'Sound off', soundWanted() ? 'It stops on breaks and when you pause.' : ''); return; }
+    case 'fskind': S.settings.fsound.kind = el.dataset.v; pressOnly(el); ambient(null); syncSound(); save(); render(); return;
     case 'fstest': { const f = S.settings.fsound; if (f.kind === 'off') return toast('Pick a sound first', ''); ambient(f.kind); setTimeout(() => { ambient(null); syncSound(); }, 5000); return; }
     case 'movestart': openMove(); return;
     case 'mvpause': if (mv){ mv.paused = !mv.paused; drawMove(); } return;
@@ -4272,14 +4270,14 @@ document.addEventListener('click', ev => {
       toast('15 minutes of app time', 'The shield is off and your task is paused. Cueue brings you back when it\'s up.'); return; }
     case 'bankbreak': { earnApp(5, 'Banked a short break', true); S.breakDue = null; S.workSince = Math.max(0, S.settings.breakEvery - 30); save(); render();
       toast('+5 min app time', appBank() + ' of ' + BANK_GOAL + ' banked. Cueue will check back on a break in 30 minutes.'); return; }
-    case 'shpause': shieldCfg().pause = +el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); save(); return;
+    case 'shpause': shieldCfg().pause = +el.dataset.v; pressOnly(el); save(); return;
     case 'ciset': { const c = ci(), k = el.dataset.k, v = el.dataset.v;
       if (k === 'energy') c.energy = +v; else if (k === 'medWhen'){ c.meds = 'taken'; c.medWhen = v; c.medAt = Math.round(S.now - (v === 'now' ? 0 : +v)); } else c[k] = v;
       if (k === 'meds' && v === 'skipped'){ c.medWhen = null; c.medAt = null; }
       render(); return; }
     case 'cimeds': S.settings.meds = el.dataset.v === 'yes'; save(); render(); return;
     case 'cidone': { const c = ci(); c.done = true; applyCheckin(); save(); render(); const w = medWindow(c);
-      toast('Thanks for checking in', w ? 'Your focus window today: ' + hm(w[0]) + ' to ' + hm(w[1]) + '. Heavy tasks go there.' : c.energy <= 2 ? 'Cueue will go easy on you today.' : 'Your plan is set.'); return; }
+      toast('Thanks for checking in', w ? 'Your focus window today: ' + fmt(w[0]) + ' to ' + fmt(w[1]) + '. Heavy tasks go there.' : c.energy <= 2 ? 'Cueue will go easy on you today.' : 'Your plan is set.'); return; }
     case 'ciedit': { const c = ci(); c.done = false; render(); return; }
     case 'ciskip': ci().skipped = true; save(); render(); return;
     case 'cilight': { const c = ci(); c.suggest = false; const r = lightenDay(S.day); render(); save(); toast('Light day', (r.moved ? r.moved + ' tasks moved to ' + DAYS[r.target] + '. ' : '') + 'Go easy on yourself.'); return; }
@@ -4293,7 +4291,7 @@ document.addEventListener('click', ev => {
     case 'lkjsave': { const text = $('#lkText').value.trim(); if (!text){ $('#lkText').focus(); return; }
       const j = S._lockJot, due = dueWhen(S.day, S.now, j.first);
       S.later.push({id:newId('lt'), text, tag:j.tag, first:j.first, media:'', ctx:{...captureContext(), where:'Lock screen'}, snoozes:0, dueDay:due.d, dueMin:due.m, status:'open'});
-      S._lockJot = null; S._lockDone = ['Saved to your Later pocket', 'Reminder ' + (j.first >= 480 ? 'tomorrow' : 'in ' + waitTxt(j.first)) + (j.tag === 'any' ? '' : ', during ' + j.tag + ' hours')];
+      S._lockJot = null; S._lockDone = ['Saved to your Later pocket', 'Reminder ' + (j.first >= 480 ? 'tomorrow' : 'in ' + fmtDur(j.first)) + (j.tag === 'any' ? '' : ', during ' + j.tag + ' hours')];
       updateLaterBadge(); save(); chime(false); cue(1); drawLock(true); setTimeout(() => { S._lockDone = null; drawLock(true); }, 2200); return; }
     case 'lklater': $('#lockRoot').innerHTML = ''; S._lockJot = null; openLater(); return;
     case 'rooms': closeDrawer(); openRooms(); return;
@@ -4309,11 +4307,11 @@ document.addEventListener('click', ev => {
       toast('Back on it', 'That\'s ' + S.shieldStats.bounced + ' times you\'ve come back from a distraction.'); save(); return;
     case 'shieldjot': $('#shieldRoot').innerHTML = ''; S.shieldStats.bounced++; openLaterCapture(); return;
     case 'shieldopen': S.shieldStats.opened++; spendApp(5, 'Opened ' + S._shield.app + ' for 5 min'); $('#shieldRoot').innerHTML = ''; toast(S._shield.app + ' is open for 5 minutes', appBank() + ' min left in your bank. Cueue will bring you back to your task after.'); save(); render(); return;
-    case 'shmode': shieldCfg().mode = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); save(); render(); return;
-    case 'shstrict': shieldCfg().strict = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); save(); return;
+    case 'shmode': shieldCfg().mode = el.dataset.v; pressOnly(el); save(); render(); return;
+    case 'shstrict': shieldCfg().strict = el.dataset.v; pressOnly(el); save(); return;
     case 'shapp': { const c = shieldCfg(), a2 = el.dataset.v; c.apps = c.apps.includes(a2) ? c.apps.filter(x => x !== a2) : c.apps.concat([a2]); el.setAttribute('aria-pressed', c.apps.includes(a2)); save(); render(); return; }
     case 'whenopen': openWhen(byId(el.dataset.task)); return;
-    case 'cue': S._when.type = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el));
+    case 'cue': S._when.type = el.dataset.v; pressOnly(el);
       $('#cueAfter').hidden = el.dataset.v !== 'after'; $('#cueTime').hidden = el.dataset.v !== 'time'; $('#cueOwn').hidden = el.dataset.v !== 'own'; S._whenUpd(); return;
     case 'whensave': { const t = byId(S._when.task), d = whenDraft(); if (d.type === 'after' && !d.taskId) return toast('Pick a task first', 'Or choose a different kind of moment.');
       t.when = d; delete t.whenFired; save(); closeSheet(); render(); toast('Plan saved', whenSentence(t)); return; }
@@ -4373,17 +4371,17 @@ document.addEventListener('click', ev => {
     case 'undostep': { const t = byId(el.dataset.task); uncheckStep(t, +el.dataset.i); save(); return; }
     case 'reopentask': reopenTask(byId(el.dataset.task)); save(); return;
     case 'blkopen': case 'blkedit': openRoadblock(byId(el.dataset.task)); return;
-    case 'blkcat': case 'blkdelay': S._blk[a === 'blkcat' ? 'cat' : 'delay'] = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); S._blkUpd && S._blkUpd(); return;
-    case 'blkreach': S._blk.reach = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); S._blkUpd && S._blkUpd(); return;
-    case 'blkfollow': S._blk.follow = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); return;
+    case 'blkcat': case 'blkdelay': S._blk[a === 'blkcat' ? 'cat' : 'delay'] = el.dataset.v; pressOnly(el); S._blkUpd && S._blkUpd(); return;
+    case 'blkreach': S._blk.reach = el.dataset.v; pressOnly(el); S._blkUpd && S._blkUpd(); return;
+    case 'blkfollow': S._blk.follow = el.dataset.v; pressOnly(el); return;
     case 'blksend': { const t = byId(S._blk.task), d = blkDraft(), follow = S._blk.follow;
-      const sentTo = [...document.querySelectorAll('.blkWho:checked')].map(x => x.value), when = DAYS[S.day] + ' ' + fmt(S.now);
+      const sentTo = [...document.querySelectorAll('.blkWho:checked')].map(x => x.value), when = stamp();
       t.roadblock = {...d, sentTo, when, followAt:(t.roadblock && t.roadblock.followAt) || null};
       if (d.who && S._blk.reach !== 'none'){ t.contacts = t.contacts || []; t.contacts.unshift({who:d.who.name, how:reachLabel(S._blk.reach) + ' (roadblock)', when}); }
       if (d.who && follow !== 'none'){ const first = +follow, due = dueWhen(S.day, S.now, first);
         S.later.push({id:newId('lt'), text:'Follow up with ' + d.who.name + ' about "' + t.title + '"', tag:t.ctx || 'any', first, media:'', ctx:captureContext(), snoozes:0, dueDay:due.d, dueMin:due.m, status:'open'});
         t.roadblock.followAt = due; updateLaterBadge(); }
-      const g = t.goalId && goalById(t.goalId), root = g && rootOf(g), cat = (BLOCK_CATS.find(c => c[0] === d.cat) || ['', ''])[1];
+      const g = t.goalId && goalById(t.goalId), root = g && rootOf(g), cat = lbl(BLOCK_CATS, d.cat);
       if (root){ root.updates = root.updates || []; root.updates.unshift({who:'You', when, text:'"' + t.title + '": ' + cat + (d.who ? ', waiting on ' + d.who.name : '') + (d.text ? '. ' + d.text : '')}); }
       note('You reported a roadblock on "' + t.title + '"', (d.who ? 'Waiting on ' + d.who.name + '. ' : '') + (sentTo.length ? 'Sent to ' + sentTo.join(', ') + '.' : 'Saved on the task.'), 'ask', {task:t.id});
       closeSheet(); render(); save();
@@ -4391,34 +4389,34 @@ document.addEventListener('click', ev => {
       if (sentTo.length){ const who = sentTo[0].split(' (')[0]; setTimeout(() => { note(who + ' replied about "' + t.title + '"', 'Thanks for the heads-up. I\'ll plan around it.', 'reply', {task:t.id}); toast(who + ' replied', 'Thanks for the heads-up. I\'ll plan around it.'); }, 2600); }
       break; }
     case 'blklog': openBlockLog(byId(el.dataset.task)); return;
-    case 'blklogsave': { const t = byId(el.dataset.task), b = t.roadblock, when = DAYS[S.day] + ' ' + fmt(S.now), n = $('#blkLogNote').value.trim();
+    case 'blklogsave': { const t = byId(el.dataset.task), b = t.roadblock, when = stamp(), n = $('#blkLogNote').value.trim();
       b.attempts = (b.attempts || []).concat([{how:S._blk.reach, when}]);
       t.contacts = t.contacts || []; t.contacts.unshift({who:b.who.name, how:reachLabel(S._blk.reach) + (n ? ': ' + n : ''), when});
       closeSheet(); render(); save(); toast('Contact logged', reachLabel(S._blk.reach) + ' ' + b.who.name + (n ? ' · ' + n : '')); break; }
-    case 'blkclear': { const t = byId(el.dataset.task), b = t.roadblock, when = DAYS[S.day] + ' ' + fmt(S.now);
+    case 'blkclear': { const t = byId(el.dataset.task), b = t.roadblock, when = stamp();
       const g = t.goalId && goalById(t.goalId), root = g && rootOf(g);
       if (root){ root.updates = root.updates || []; root.updates.unshift({who:'You', when, clear:true, text:'"' + t.title + '" is moving again.'}); }
       if (b.sentTo.length) note('You told ' + b.sentTo.length + ' people "' + t.title + '" is moving again', b.sentTo.join(', '), 'ok', {task:t.id});
       S.rewards.cleared = (S.rewards.cleared || 0) + 1; addSticker('unblocker');
       delete t.roadblock; save(); render(); if ($('#sheetRoot').dataset.kind === 'task') openTask(t);
       toast('Back on track', b.sentTo.length ? 'Everyone you told about the roadblock got the update.' : 'Roadblock cleared.'); break; }
-    case 'tstyle': S.settings.textStyle = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); gPreview(); save(); applyGram(); return;
+    case 'tstyle': S.settings.textStyle = el.dataset.v; pressOnly(el); gPreview(); save(); applyGram(); return;
     case 'fread': { const t = byId(el.dataset.id); openFocusReader(t.notes, t.title); return; }
     case 'frtoggle': if (!freader) return; if (!freader.playing && freader.i >= freader.chunks.length - 1) freader.i = 0; freader.playing = !freader.playing; frShow(); frSchedule(); return;
     case 'frnext': if (!freader) return; freader.i = Math.min(freader.chunks.length - 1, freader.i + 1); frShow(); frSchedule(); return;
     case 'frprev': if (!freader) return; freader.i = Math.max(0, freader.i - 1); frShow(); frSchedule(); return;
-    case 'frspeed': if (!freader) return; freader.wpm = S.settings.readWpm = +el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); frSchedule(); return;
-    case 'lttag': S._ltTag = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el)); updLadder(); return;
+    case 'frspeed': if (!freader) return; freader.wpm = S.settings.readWpm = +el.dataset.v; pressOnly(el); frSchedule(); return;
+    case 'lttag': S._ltTag = el.dataset.v; pressOnly(el); updLadder(); return;
     case 'ltfirst': S._ltFirst = +el.dataset.v; el.parentElement.querySelectorAll('[data-act="ltfirst"]').forEach(b => b.setAttribute('aria-pressed', b === el)); if ($('#ltCustom')) $('#ltCustom').value = ''; updLadder(); return;
     case 'ltsave': { const text = $('#ltText').value.trim(); if (!text){ $('#ltText').focus(); return; }
       const first = S._ltFirst || 60, due = dueWhen(S.day, S.now, first); S.settings.laterFirst = first;
       S.later.push({id:newId('lt'), text, tag:S._ltTag || 'any', first, media:$('#ltMedia').value.trim(), ctx:S._ltCtx || captureContext(), snoozes:0, dueDay:due.d, dueMin:due.m, status:'open'});
-      closeSheet(); updateLaterBadge(); save(); toast('In your pocket', 'Back to what you were doing. First reminder in ' + waitTxt(first) + (S._ltTag === 'any' ? '' : ' of ' + S._ltTag + ' hours') + '.'); break; }
+      closeSheet(); updateLaterBadge(); save(); toast('In your pocket', 'Back to what you were doing. First reminder in ' + fmtDur(first) + (S._ltTag === 'any' ? '' : ' of ' + S._ltTag + ' hours') + '.'); break; }
     case 'later': openLater(); break;
     case 'lfilter': S.laterFilter = el.dataset.v; openLater(); break;
-    case 'lnow': { const n = (S.later || []).find(x => x.status === 'open'); if (n){ n.dueDay = S.day; n.dueMin = S.now; n.tag = 'any'; closeLaterPop(); showLaterPop(n); } break; }
+    case 'lnow': { const n = S.later.find(x => x.status === 'open'); if (n){ n.dueDay = S.day; n.dueMin = S.now; n.tag = 'any'; closeLaterPop(); showLaterPop(n); } break; }
     case 'lsnooze': { const n = S.later.find(x => x.id === el.dataset.id); if (!canSnooze(n)) return; n.snoozes++; const w = laterWait(n), due = dueWhen(S.day, S.now, w); n.dueDay = due.d; n.dueMin = due.m;
-      closeLaterPop(); save(); toast(canSnooze(n) ? 'Snoozed ' + waitTxt(w) : 'Last snooze: ' + waitTxt(w), canSnooze(n) ? 'Next time the wait is half as long.' : 'Next time you\'ll decide: keep it or toss it.'); if (page && page.kind === 'later') openLater(); break; }
+      closeLaterPop(); save(); toast(canSnooze(n) ? 'Snoozed ' + fmtDur(w) : 'Last snooze: ' + fmtDur(w), canSnooze(n) ? 'Next time the wait is half as long.' : 'Next time you\'ll decide: keep it or toss it.'); if (page && page.kind === 'later') openLater(); break; }
     case 'ltask': { const n = S.later.find(x => x.id === el.dataset.id); closeLaterPop(); S.pendingLater = n.id; openAdd(null); $('#fTitle').value = n.text; if (n.ctx.ctx) $('#fCtx').value = n.ctx.ctx; else if (n.tag !== 'any') $('#fCtx').value = n.tag; break; }
     case 'lattach': { const n = S.later.find(x => x.id === el.dataset.id); closeLaterPop();
       const list = S.tasks.filter(t => isMine(t) && !t.done).sort((a, b) => (a.id === n.ctx.taskId ? -1 : b.id === n.ctx.taskId ? 1 : (a.day ?? 9) - (b.day ?? 9)));
@@ -4552,6 +4550,6 @@ let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() 
 initRuntime();
 render();
 requestAnimationFrame(tick);
-setInterval(save, 5000);
+setInterval(saveNow, 5000);
 })();
 </script>
