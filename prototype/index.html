@@ -494,7 +494,10 @@ a{color:var(--accent)}
 .bwrap{flex:1;min-height:0;position:relative;display:block}
 .bcanvas{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
 .bcanvas > .flowwrap{flex:1;min-height:0;overflow:auto;margin-top:0;overscroll-behavior:contain}
-.zoomsize{position:relative;overflow:clip}
+.zoomsize{position:relative;width:max-content;min-width:100%}
+.bcanvas .zoomsize{overflow:clip}
+.flowtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.flowtools .note{margin:0}
 @media (min-width:1100px){.bwrap.withpanel .bcanvas{right:390px}}
 .btoolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .zoomctl{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px;padding:2px 4px;background:var(--surface)}
@@ -3358,10 +3361,22 @@ function drawFlow(){
       h.dataset.act = 'blink'; h.dataset.src = a; h.dataset.dst = s.id; svg.appendChild(h); }
   }));
 }
+let flowViewFit = false;
+function flowViewSize(){ // scale the read-only diagram to fit the screen width, or show it full size and scroll
+  const w = document.querySelector('.page .flowwrap'), size = w && w.querySelector('.zoomsize'), f = size && size.querySelector('.flow'); if (!f) return;
+  const fits = f.offsetWidth <= w.clientWidth, z = flowViewFit && !fits ? Math.max(.35, w.clientWidth / f.offsetWidth) : 1;
+  f.classList.toggle('compact', z < .7); f.style.transformOrigin = '0 0'; f.style.transform = z === 1 ? '' : `scale(${z})`;
+  size.style.width = z === 1 ? '' : f.offsetWidth * z + 'px'; size.style.height = z === 1 ? '' : f.offsetHeight * z + 'px'; size.style.overflow = z === 1 ? '' : 'clip';
+  const btn = $('#flowFitBtn'), note = $('#flowFitNote');
+  if (btn){ btn.hidden = fits; btn.textContent = flowViewFit ? 'Actual size' : 'Fit to screen'; }
+  if (note) note.textContent = fits ? '' : flowViewFit ? 'Showing the whole flow. Tap Actual size to read the details.' : 'Swipe sideways to see the whole flow.';
+  requestAnimationFrame(drawFlow);
+}
 function openFlow(title, sub, stages, actions, crumbs){
   flowStages = stages; flowLinkDiff = null; flowEditable = false; flowFocus = null;
-  openPage('flowview', (crumbs || [['Board', 'board'], ['Flows', 'flows']]).concat([[title, '']]), `<h1>${esc(title)}</h1><p class="lede">${esc(sub)}</p>${flowHTML(stages)}<div class="actions">${actions || ''}</div>`);
-  requestAnimationFrame(drawFlow);
+  openPage('flowview', (crumbs || [['Board', 'board'], ['Flows', 'flows']]).concat([[title, '']]), `<h1>${esc(title)}</h1><p class="lede">${esc(sub)}</p>
+    <div class="flowtools"><button class="btn small" data-act="flowfit" id="flowFitBtn">Fit to screen</button><span class="note" id="flowFitNote"></span></div>${flowHTML(stages)}<div class="actions">${actions || ''}</div>`);
+  flowViewFit = false; requestAnimationFrame(() => { drawFlow(); flowViewSize(); });
 }
 const isPublished = t => !t.status || t.status === 'published';
 function flowCardActive(g){
@@ -4250,6 +4265,7 @@ document.addEventListener('click', ev => {
     case 'newtask': closeNewMenu(); openAdd(null); break;
     case 'newgoal': closeNewMenu(); openNewGoal(); break;
     case 'ltnew': closeNewMenu(); openLaterCapture(); break;
+    case 'flowfit': flowViewFit = !flowViewFit; flowViewSize(); return;
     case 'pacedown': { const t = byId(el.dataset.task), l = stepDown(t); save(); render(); if ($('#sheetRoot').dataset.kind === 'task' && $('#sheetRoot').dataset.task === t.id) openTask(t);
       toast('Stepped down to ' + PACE_NAMES[l], paceNow(t).text + ' · ' + paceNow(t).min + ' min. It still counts.'); return; }
     case 'paceset': { const t = byId(el.dataset.task); t.paceLvl = +el.dataset.v; t.warned1 = t.warned2 = false; save(); render(); openTask(t); return; }
@@ -4545,7 +4561,7 @@ $('#clearBtn').onclick = () => { // demo shortcut: finish everything planned tod
 $('#playBtn').onclick = () => { S.running = !S.running; render(); };
 $('#endDayBtn').onclick = openNightly;
 $('#resetBtn').onclick = () => { S = seed(); S.templates.forEach(ensureStageIds); initRuntime(); render.scrolled = false; closeSheet(true); closeDrawer(); if (page) closePage(); render(); toast('Demo reset'); };
-let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { render(); if (page && page.kind === 'builder') renderBuilder(); else if (page && page.kind === 'flowview') drawFlow(); }, 150); });
+let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { render(); if (page && page.kind === 'builder') renderBuilder(); else if (page && page.kind === 'flowview') flowViewSize(); }, 150); });
 
 initRuntime();
 render();
