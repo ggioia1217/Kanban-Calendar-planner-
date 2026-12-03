@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="{{ url_for('find') }}" class="row card">
+  <div><label>Find by tag, serial number or computer name</label><input name="q" placeholder="IT-00012, 5CG1234XYZ, LT-ACCT-03…"></div>
+  <div class="shrink"><button class="primary">Find</button></div>
+</form>
+
+<div class="stats">
+  {% for s in by_status %}<a class="stat" href="{{ url_for('assets', status=s.status) }}"><b>{{ s.n }}</b><span class="pill st-{{ s.status|replace(' ','-')|replace('/','-') }}">{{ s.status }}</span></a>{% endfor %}
+  {% if not by_status %}<div class="stat"><b>0</b>items yet: <a href="{{ url_for('asset_new') }}">add your first</a></div>{% endif %}
+</div>
+
+<h2>Tech by type</h2>
+<div class="tablewrap"><table>
+  <tr><th>Type</th><th>Total (active)</th><th>Assigned</th><th>In stock</th></tr>
+  {% for c in by_cat %}<tr><td><a href="{{ url_for('assets', category=c.category) }}">{{ c.category }}</a></td><td>{{ c.n }}</td><td>{{ c.assigned }}</td><td>{{ c.stock }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>Supplies at or below reorder level</h2>
+{% if low %}
+<div class="tablewrap"><table>
+  <tr><th>Item</th><th>For</th><th>On hand</th><th>Reorder at</th></tr>
+  {% for s in low %}<tr><td><a href="{{ url_for('supply_edit', sid=s.id) }}">{{ s.name }}</a></td><td>{{ s.compatible_with }}</td><td class="low">{{ s.quantity }}</td><td>{{ s.reorder_level }}</td></tr>{% endfor %}
+</table></div>
+{% else %}<p class="muted">Nothing is low.</p>{% endif %}
+
+<h2>Recent activity</h2>
+<div class="tablewrap"><table>
+  {% for h in recent %}<tr><td class="small muted">{{ h.ts }}</td><td><a href="{{ url_for('asset_page', tag=h.tag) }}">{{ h.tag }}</a> <span class="muted small">{{ h.category }} {{ h.make }} {{ h.model }}</span></td><td>{{ h.action }}{% if h.person_name %}: {{ h.person_name }}{% endif %} <span class="muted small">{{ h.details }}</span></td></tr>
+  {% else %}<tr><td class="muted">No activity yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

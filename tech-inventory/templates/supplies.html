@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Supplies</h1>
+<form class="row noprint">
+  <div><select name="category" onchange="this.form.submit()"><option value="">All categories</option>{% for c in SUPPLY_CATEGORIES %}<option {{ 'selected' if c == cat }}>{{ c }}</option>{% endfor %}</select></div>
+  <div class="shrink"><label style="margin:0"><input type="checkbox" name="low" value="1" {{ 'checked' if low }} onchange="this.form.submit()" style="width:auto"> Low only</label></div>
+  <div class="shrink"><a class="btn primary" href="{{ url_for('supply_count') }}">Do a stock count</a></div>
+  <div class="shrink"><a class="btn" href="{{ url_for('export_supplies') }}">Export CSV</a></div>
+</form>
+<form action="{{ url_for('labels') }}" target="_blank">
+<div class="tablewrap" style="margin-top:10px"><table>
+  <tr><th></th><th>Item</th><th class="hide-sm">For / part #</th><th>On hand</th><th class="hide-sm">Reorder at</th><th class="hide-sm">Location</th></tr>
+  {% for s in rows %}
+  <tr>
+    <td><input type="checkbox" name="sid" value="{{ s.id }}" style="width:auto"></td>
+    <td><a href="{{ url_for('supply_edit', sid=s.id) }}">{{ s.name }}</a><div class="small muted">{{ s.category }}</div></td>
+    <td class="hide-sm small">{{ s.compatible_with }}{% if s.part_number %}<br>{{ s.part_number }}{% endif %}</td>
+    <td><div class="qty">
+      <button form="m{{ s.id }}">−</button><b class="{{ 'low' if s.quantity <= s.reorder_level }}">{{ s.quantity }}</b><button form="p{{ s.id }}">+</button>
+    </div></td>
+    <td class="hide-sm">{{ s.reorder_level }}</td><td class="hide-sm">{{ s.location }}</td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="muted">No supplies yet. Add one below.</td></tr>{% endfor %}
+</table></div>
+{% if rows %}<p><button>Print QR shelf labels for selected</button> <span class="small muted">Scanning a shelf label opens a quick +/− page.</span></p>{% endif %}
+</form>
+{% for s in rows %}
+<form id="m{{ s.id }}" method="post" action="{{ url_for('supply_adjust', sid=s.id) }}"><input type="hidden" name="delta" value="-1"><input type="hidden" name="reason" value="used"><input type="hidden" name="back" value="{{ request.full_path }}"></form>
+<form id="p{{ s.id }}" method="post" action="{{ url_for('supply_adjust', sid=s.id) }}"><input type="hidden" name="delta" value="1"><input type="hidden" name="reason" value="received"><input type="hidden" name="back" value="{{ request.full_path }}"></form>
+{% endfor %}
+
+<h2>Add a supply item</h2>
+<form method="post" class="card">
+  <div class="grid">
+    <div><label>Name</label><input name="name" required placeholder="HP 962XL Black ink"></div>
+    <div><label>Category</label><select name="category">{% for c in SUPPLY_CATEGORIES %}<option>{{ c }}</option>{% endfor %}</select></div>
+    <div><label>Part / SKU number</label><input name="part_number" placeholder="3JA00AN"></div>
+    <div><label>For which printer / device</label><input name="compatible_with" placeholder="HP OfficeJet Pro 9015 (front office)"></div>
+    <div><label>Quantity on hand</label><input name="quantity" type="number" min="0" value="0"></div>
+    <div><label>Reorder when at or below</label><input name="reorder_level" type="number" min="0" value="1"></div>
+    <div><label>Location</label><input name="location" placeholder="Supply closet shelf 2"></div>
+    <div><label>Notes</label><input name="notes" placeholder="vendor, price…"></div>
+  </div>
+  <p><button class="primary">Add</button></p>
+</form>
+{% endblock %}

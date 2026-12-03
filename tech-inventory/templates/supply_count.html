@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Stock count{% endblock %}
+{% block content %}
+<h1>Stock count</h1>
+<p class="muted">Walk the shelves and type what you count. Leave a box blank to keep the current number.</p>
+<form method="post">
+<div class="tablewrap"><table>
+  <tr><th>Location</th><th>Item</th><th>System</th><th style="width:110px">Counted</th></tr>
+  {% for s in rows %}<tr><td class="small">{{ s.location }}</td><td>{{ s.name }}<div class="small muted">{{ s.compatible_with }}</div></td><td>{{ s.quantity }}</td>
+    <td><input name="qty_{{ s.id }}" type="number" min="0" inputmode="numeric"></td></tr>{% endfor %}
+</table></div>
+<p><button class="primary big">Save count</button></p>
+</form>
+{% endblock %}

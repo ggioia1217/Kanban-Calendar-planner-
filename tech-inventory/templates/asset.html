@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ a.tag }}{% endblock %}
+{% block content %}
+<div class="two">
+<div>
+  <h1>{{ a.tag }} <span class="pill st-{{ a.status|replace(' ','-')|replace('/','-') }}">{{ a.status }}</span></h1>
+  <p style="font-size:17px;margin-top:-6px"><b>{{ a.make }} {{ a.model }}</b> <span class="muted">{{ a.category }}</span></p>
+
+  <div class="card">
+    {% if a.person_id %}
+      <p style="font-size:17px;margin-top:0">Assigned to <a href="{{ url_for('person', pid=a.person_id) }}"><b>{{ a.person_name }}</b></a></p>
+      <form method="post" action="{{ url_for('asset_unassign', tag=a.tag) }}" class="row">
+        <div><label>Return as</label><select name="status">
+          <option>In Stock</option><option>In Repair</option><option>Pending Decommission</option><option>Lost/Stolen</option></select></div>
+        <div><label>Note (optional)</label><input name="note" placeholder="condition, reason…"></div>
+        <div class="shrink"><button class="primary">Unassign</button></div>
+      </form>
+      <details style="margin-top:10px"><summary>Reassign to someone else</summary>
+    {% else %}
+      <p style="margin-top:0"><b>Not assigned.</b> Assign to:</p>
+    {% endif %}
+      <form method="post" action="{{ url_for('asset_assign', tag=a.tag) }}">
+        <div class="row">
+          <div><label>Existing person</label>
+            <input list="peoplelist" id="personpick" name="typed_person" placeholder="Start typing a name…" autocomplete="off">
+            <datalist id="peoplelist">{% for p in people %}<option value="{{ p.name }}{% if p.department %} ({{ p.department }}){% endif %}" data-id="{{ p.id }}"></option>{% endfor %}</datalist>
+            <input type="hidden" name="person_id" id="person_id">
+          </div>
+          <div><label>…or new person</label><input name="new_person" placeholder="Full name"></div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div><label>Note (optional)</label><input name="note"></div>
+          <div class="shrink"><button class="primary">Assign</button></div>
+        </div>
+      </form>
+    {% if a.person_id %}</details>{% endif %}
+  </div>
+
+  <div class="card">
+    <dl class="kv">
+      <dt>Computer / device name</dt><dd>{{ a.computer_name or '—' }}</dd>
+      <dt>Serial number</dt><dd><b>{{ a.serial or '—' }}</b></dd>
+      <dt>Make</dt><dd>{{ a.make }}</dd><dt>Model</dt><dd>{{ a.model }}</dd>
+      {% for k, v in specs.items() %}<dt>{{ SPEC_LABELS.get(k, k) }}</dt><dd>{{ v }}</dd>{% endfor %}
+      <dt>Location</dt><dd>{{ a.location or '—' }}</dd>
+      {% if a.purchase_date %}<dt>Purchased</dt><dd>{{ a.purchase_date }}</dd>{% endif %}
+      {% if a.warranty_end %}<dt>Warranty ends</dt><dd>{{ a.warranty_end }}</dd>{% endif %}
+      {% if a.notes %}<dt>Notes</dt><dd style="white-space:pre-wrap">{{ a.notes }}</dd>{% endif %}
+    </dl>
+    <p class="row" style="margin-bottom:0">
+      <span class="shrink"><a class="btn" href="{{ url_for('asset_edit', tag=a.tag) }}">Edit details</a></span>
+      <span class="shrink"><a class="btn" target="_blank" href="https://www.google.com/search?q={{ (a.make ~ ' ' ~ a.model ~ ' specifications')|urlencode }}">Search specs online</a></span>
+    </p>
+  </div>
+
+  <div class="card">
+    <form method="post" action="{{ url_for('asset_status', tag=a.tag) }}" class="row">
+      <div><label>Change status</label><select name="status">{% for s in STATUSES if s != 'Assigned' or a.person_id %}<option {{ 'selected' if s == a.status }}>{{ s }}</option>{% endfor %}</select></div>
+      <div><label>Note</label><input name="note" placeholder="e.g. wiped with DBAN, sent to recycler"></div>
+      <div class="shrink"><button>Update</button></div>
+    </form>
+  </div>
+
+  <h2>History</h2>
+  <div class="tablewrap"><table>
+    {% for h in hist %}<tr><td class="small muted">{{ h.ts }}</td><td>{{ h.action }}{% if h.person_name %}: <a href="{{ url_for('person', pid=h.person_id) }}">{{ h.person_name }}</a>{% endif %}</td><td class="small muted">{{ h.details }}</td></tr>{% endfor %}
+  </table></div>
+  <form method="post" action="{{ url_for('asset_delete', tag=a.tag) }}" onsubmit="return confirm('Delete {{ a.tag }} and its history for good? (Use status Decommissioned to keep the record.)')" style="margin-top:20px">
+    <button class="danger">Delete this item</button>
+  </form>
+</div>
+
+<div>
+  <div class="card qrbox">
+    <img src="{{ url_for('qr_png', tag=a.tag) }}" alt="QR code for {{ a.tag }}">
+    <div><b>{{ a.tag }}</b></div>
+    <div class="small muted" style="word-break:break-all">{{ qr_link }}</div>
+    <p><a class="btn" target="_blank" href="{{ url_for('labels', id=a.id) }}">Print label</a>
+       <a class="btn" download="{{ a.tag }}.png" href="{{ url_for('qr_png', tag=a.tag) }}">Save QR image</a></p>
+  </div>
+  {% if a.photo %}<div class="card"><div class="small muted">Label photo</div><a href="{{ url_for('photo', name=a.photo) }}" target="_blank"><img src="{{ url_for('photo', name=a.photo) }}" style="width:100%;border-radius:6px"></a></div>{% endif %}
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const pick = document.getElementById('personpick');
+if (pick) pick.addEventListener('input', () => {
+  const opt = [...document.querySelectorAll('#peoplelist option')].find(o => o.value === pick.value);
+  document.getElementById('person_id').value = opt ? opt.dataset.id : '';
+});
+</script>
+{% endblock %}

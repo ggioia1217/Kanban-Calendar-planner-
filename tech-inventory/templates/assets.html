@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tech</h1>
+<form class="row card noprint">
+  <div><label>Search</label><input name="q" value="{{ q }}" placeholder="tag, serial, name, model, person…"></div>
+  <div><label>Type</label><select name="category"><option value="">All types</option>{% for c in CATEGORIES %}<option {{ 'selected' if c == cat }}>{{ c }}</option>{% endfor %}</select></div>
+  <div><label>Status</label><select name="status"><option value="">All except decommissioned</option>{% for s in STATUSES %}<option {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}</select></div>
+  <div class="shrink"><button class="primary">Filter</button></div>
+</form>
+<form action="{{ url_for('labels') }}" target="_blank">
+<p class="row noprint">
+  <span class="muted">{{ rows|length }} item(s)</span>
+  <span class="shrink"><button type="button" onclick="document.querySelectorAll('.pick').forEach(c=>c.checked=true)">Select all</button></span>
+  <span class="shrink"><button class="primary">Print QR labels for selected</button></span>
+  <span class="shrink"><a class="btn" href="{{ url_for('export_assets') }}">Export CSV</a></span>
+  <span class="shrink"><a class="btn" href="{{ url_for('import_page') }}">Import CSV</a></span>
+</p>
+<div class="tablewrap"><table>
+  <tr><th></th><th>Tag</th><th>Type</th><th>Computer name</th><th>Make / model</th><th class="hide-sm">Serial</th><th>Assigned to</th><th>Status</th></tr>
+  {% for a in rows %}
+  <tr>
+    <td><input type="checkbox" class="pick" name="id" value="{{ a.id }}" style="width:auto"></td>
+    <td><a href="{{ url_for('asset_page', tag=a.tag) }}"><b>{{ a.tag }}</b></a></td>
+    <td>{{ a.category }}</td><td>{{ a.computer_name }}</td><td>{{ a.make }} {{ a.model }}</td>
+    <td class="hide-sm small">{{ a.serial }}</td>
+    <td>{% if a.person_id %}<a href="{{ url_for('person', pid=a.person_id) }}">{{ a.person_name }}</a>{% endif %}</td>
+    <td><span class="pill st-{{ a.status|replace(' ','-')|replace('/','-') }}">{{ a.status }}</span></td>
+  </tr>
+  {% else %}<tr><td colspan="8" class="muted">Nothing found. <a href="{{ url_for('asset_new') }}">Add tech</a></td></tr>{% endfor %}
+</table></div>
+</form>
+{% endblock %}
